@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GARS радар релизов</title>
+    <meta name="theme-color" content="#0A0913" />
+    <link rel="icon" href="./images/icons/favicon.svg" type="image/svg+xml" />
+    <title>Радар релизов от GARS</title>
   </head>
 
   <body
@@ -11,11 +13,116 @@
     data-api-url="http://localhost:3000/api/v1/games/upcoming"
   >
     <main class="O_Releases">
-      <h1 class="A_Heading">Ближайшие релизы</h1>
+      <header class="W_AppHeader">
+        <a class="A_Brand" href="./" aria-label="GARS — Радар игр">
+          <img class="Q_BrandLogo" src="./images/icons/logo.svg" alt="GARS" />
+        </a>
+      </header>
+
+      <section class="W_ReleasesIntro">
+        <h1 class="A_Heading">Радар новых игр</h1>
+        <p class="A_IntroText">Ближайшие релизы и то, что только вышло</p>
+      </section>
+
+      <section class="W_ReleasesControls" aria-label="Настройки списка игр">
+        <div class="M_Sections" role="group" aria-label="Раздел">
+          <button
+            class="A_SectionButton"
+            type="button"
+            aria-pressed="true"
+            data-section="upcoming"
+            data-api-url="http://localhost:3000/api/v1/games/upcoming"
+          >
+            Скоро
+          </button>
+          <button
+            class="A_SectionButton"
+            type="button"
+            aria-pressed="false"
+            data-section="released"
+            data-api-url="http://localhost:3000/api/v1/games/recently_released"
+          >
+            Недавно вышли
+          </button>
+        </div>
+
+        <div class="M_Periods" role="group" aria-label="Период до выхода">
+          <button
+            class="A_PeriodButton"
+            type="button"
+            aria-pressed="true"
+            data-days="all"
+          >
+            Все
+          </button>
+          <button
+            class="A_PeriodButton"
+            type="button"
+            aria-pressed="false"
+            data-days="7"
+            title="Ближайшие 7 дней"
+          >
+            Неделя
+          </button>
+          <button
+            class="A_PeriodButton"
+            type="button"
+            aria-pressed="false"
+            data-days="30"
+            title="Ближайшие 30 дней"
+          >
+            Месяц
+          </button>
+          <button
+            class="A_PeriodButton"
+            type="button"
+            aria-pressed="false"
+            data-days="90"
+            title="Ближайшие 90 дней"
+          >
+            3 месяца
+          </button>
+          <button
+            class="A_PeriodButton"
+            type="button"
+            aria-pressed="false"
+            data-days="365"
+            title="Ближайшие 365 дней"
+          >
+            Год
+          </button>
+        </div>
+
+        <div class="M_Filters">
+          <div class="M_FilterField">
+            <label class="Q_VisuallyHidden" for="platform">Платформа</label>
+            <select class="A_Select" id="platform">
+              <option value="">Все платформы</option>
+            </select>
+          </div>
+
+          <div class="M_FilterField">
+            <label class="Q_VisuallyHidden" for="genre">Жанр</label>
+            <select class="A_Select" id="genre">
+              <option value="">Все жанры</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="M_ResultsInfo">
+          <p class="A_ResultCount" aria-live="polite"></p>
+          <button class="A_ResetButton" type="button" hidden>Сбросить</button>
+        </div>
+      </section>
 
       <p class="A_Status" role="status">Загружаем игры…</p>
+      <button class="A_RetryButton" type="button" hidden>Повторить</button>
 
-      <div class="C_Games"></div>
+      <div class="C_Games" aria-busy="true"></div>
+
+      <footer class="W_AppFooter">
+        <p class="A_FooterNote">Даты релизов могут меняться</p>
+      </footer>
     </main>
   </body>
 </html>

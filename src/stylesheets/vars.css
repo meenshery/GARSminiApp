@@ -1,4 +1,13 @@
 :root {
-  --white: white;
-  --black: black;
+  --color-text: #f3f2fb;
+  --color-muted: #848089;
+  --color-border: #47446a;
+  --color-surface: #1f1e2a;
+  --color-background: #0a0913;
+  --color-secondary: #3a2f8c;
+  --color-accent: #2d10ff;
+  --color-pink: #cb43fd;
+
+  --font-heading: 'Nagel', Arial, sans-serif;
+  --font-body: 'TT Norms Pro', Arial, sans-serif;
 }
