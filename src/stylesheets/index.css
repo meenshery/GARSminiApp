@@ -1,0 +1,55 @@
+.O_Releases {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.A_Heading {
+  margin-bottom: 16px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.A_Status {
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.C_Games {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.M_GameCard {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 8px 16px;
+  padding: 16px;
+  border: 1px solid #cccccc;
+}
+
+.M_GameCard > :not(.Q_GameCover) {
+  grid-column: 2;
+}
+
+.Q_GameCover {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  width: 80px;
+  height: 112px;
+  object-fit: cover;
+}
+
+.A_GameTitle {
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.A_GameText {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
