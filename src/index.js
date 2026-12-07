@@ -312,9 +312,9 @@ function createGameCard(game) {
   platforms.classList.add('A_GamePlatforms')
   platforms.innerText = game.platforms.map((item) => item.name).join(', ')
 
+  card.appendChild(meta)
   card.appendChild(cover)
   card.appendChild(title)
-  card.appendChild(meta)
   card.appendChild(description)
   card.appendChild(platforms)
 

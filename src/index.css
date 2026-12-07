@@ -1,5 +1,12 @@
 @import 'stylesheets/reset.css';
-@import 'stylesheets/vars.css';
 @import 'stylesheets/fonts.css';
 @import 'stylesheets/basics.css';
-@import 'stylesheets/index.css';
+
+@import 'stylesheets/components/01_quarks.css';
+@import 'stylesheets/components/02_atoms.css';
+@import 'stylesheets/components/03_molecules.css';
+@import 'stylesheets/components/04_collections.css';
+@import 'stylesheets/components/05_wrappers.css';
+@import 'stylesheets/components/06_organisms.css';
+
+@import 'stylesheets/adaptive.css';

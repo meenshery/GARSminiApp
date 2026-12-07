@@ -1,37 +1,68 @@
-* {
+:root {
+  --color-text: #f3f2fb;
+  --color-muted: #848089;
+  --color-border: #47446a;
+  --color-surface: #1f1e2a;
+  --color-background: #0a0913;
+  --color-secondary: #3a2f8c;
+  --color-accent: #2d10ff;
+  --color-pink: #cb43fd;
+
+  --font-heading: 'Nagel', Arial, sans-serif;
+  --font-body: 'TT Norms Pro', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html,
-body {
-  height: 100%;
+html {
+  width: 100%;
+  min-height: 100%;
+  background: var(--color-background);
+  color-scheme: dark;
 }
 
 body {
-  font-family: 'PT Root UI', Helvetica, Arial, sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 400;
+  line-height: 1.4;
 }
 
-.images {
-  display: flex;
+[hidden] {
+  display: none !important;
+}
 
-  * {
-    width: 24px;
-    height: 24px;
-    margin: 0 10px;
-  }
+button,
+select {
+  margin: 0;
+  font: inherit;
+}
 
-  .image {
-    &#bgPNG {
-      background-image: url('../images/image.png');
-    }
+button {
+  cursor: pointer;
+}
 
-    &#bgJPG {
-      background-image: url('../images/image.jpg');
-    }
+button:disabled,
+select:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
 
-    &#bgSVG {
-      background-image: url('../images/image.svg');
-    }
-  }
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-pink);
+  outline-offset: -3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-pink);
+  outline-offset: 4px;
 }

@@ -1,0 +1,59 @@
+.M_Sections {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.M_Periods {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.M_Filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.M_FilterField {
+  flex: 1;
+  min-width: 0;
+}
+
+.M_ResultsInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-height: 24px;
+}
+
+.M_GameCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.M_GameCard + .M_GameCard {
+  margin-top: 56px;
+}
+
+.M_GameCard > * {
+  min-width: 0;
+}
+
+.M_ReleaseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+}

@@ -1,0 +1,15 @@
+@media (max-width: 400px) {
+  .A_PeriodButton {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 13px;
+  }
+
+  .M_Periods {
+    gap: 6px;
+  }
+
+  .M_FilterField {
+    flex-basis: 144px;
+  }
+}

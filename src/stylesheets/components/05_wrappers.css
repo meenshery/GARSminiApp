@@ -1,0 +1,23 @@
+.W_AppHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.W_ReleasesIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.W_ReleasesControls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.W_AppFooter {
+  padding: 28px 0 24px;
+}

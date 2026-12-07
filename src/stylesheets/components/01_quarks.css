@@ -1,0 +1,27 @@
+.Q_BrandLogo {
+  display: block;
+  width: 80px;
+  max-width: 100%;
+  height: auto;
+}
+
+.Q_GameCover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: var(--color-surface);
+  object-fit: cover;
+}
+
+.Q_VisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
