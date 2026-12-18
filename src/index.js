@@ -5,7 +5,7 @@ let section = 'upcoming'
 let period = 'all'
 let loading = false
 let loaded = false
-let lastDay = new Date().toDateString()
+let lastDay = getCurrentDay()
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.A_SectionButton').forEach((button) => {
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadGames()
 
   setInterval(() => {
-    const currentDay = new Date().toDateString()
+    const currentDay = getCurrentDay()
 
     if (loaded && !loading && currentDay !== lastDay) {
       loadGames()
@@ -72,7 +72,7 @@ function loadGames() {
       if (!Array.isArray(data)) throw new Error('Expected an array of games')
 
       games = data
-      lastDay = new Date().toDateString()
+      lastDay = getCurrentDay()
 
       populateSelect('#platform', 'platforms', 'Все платформы')
       populateSelect('#genre', 'genres', 'Все жанры')
@@ -242,7 +242,7 @@ function renderGames() {
             month: 'long',
             year: 'numeric'
           })
-        : 'Без точной даты'
+        : 'Анонсированы, но точной даты ещё нет'
 
       container.appendChild(heading)
       previousMonth = month
@@ -325,11 +325,14 @@ function parseDate(value) {
   return new Date(value + 'T00:00:00')
 }
 
-function getDaysUntil(value) {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+function getCurrentDay() {
+  return new Date().toISOString().slice(0, 10)
+}
 
-  return Math.round((parseDate(value).getTime() - today.getTime()) / 86400000)
+function getDaysUntil(value) {
+  return Math.round(
+    (Date.parse(value) - Date.parse(getCurrentDay())) / 86400000
+  )
 }
 
 function getDayWord(value) {
@@ -344,21 +347,21 @@ function getDayWord(value) {
 }
 
 function getCountdown(game) {
-  if (!game.release_date) return 'Дата уточняется'
+  if (!game.release_date) return 'Дата пока неизвестна'
 
   const days = getDaysUntil(game.release_date)
 
   if (game.release_status === 'released') {
     const passed = -days
 
-    if (passed < 0) return 'Дата уточняется'
+    if (passed < 0) return 'Дата пока неизвестна'
     if (passed === 0) return 'Вышла сегодня'
     if (passed === 1) return 'Вышла вчера'
 
     return 'Вышла ' + passed + ' ' + getDayWord(passed) + ' назад'
   }
 
-  if (days < 0) return 'Дата уточняется'
+  if (days < 0) return 'Дата пока неизвестна'
   if (days === 0) return 'Сегодня'
   if (days === 1) return 'Завтра'
 

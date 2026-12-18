@@ -82,6 +82,52 @@
   cursor: pointer;
 }
 
+@supports (appearance: base-select) {
+  .A_Select,
+  .A_Select::picker(select) {
+    appearance: base-select;
+  }
+
+  .A_Select::picker-icon {
+    display: none;
+  }
+
+  .A_Select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    max-height: min(280px, 50dvh);
+    margin-block: 8px;
+    padding: 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    overflow-y: auto;
+  }
+
+  .A_Select option {
+    padding: 10px 12px;
+    gap: 8px;
+    border-radius: 12px;
+    font: 400 14px/20px var(--font-body);
+    cursor: pointer;
+  }
+
+  .A_Select option:hover,
+  .A_Select option:focus-visible {
+    background: var(--color-border);
+  }
+
+  .A_Select option:checked {
+    background: var(--color-secondary);
+  }
+
+  .A_Select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
+
 .A_ResultCount,
 .A_ResetButton {
   color: var(--color-muted);
