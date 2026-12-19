@@ -1,12 +1,3 @@
-# Static Site Boilerplate
+# Радар релизов от GARS
 
-## How to start
-
-Clone the repository, install packages, start
-
-```
-git clone https://github.com/ZakharDay/static-site-boilerplate.git
-cd static-site-boilerplate
-yarn
-yarn start
-```
+Мини-приложение для отслеживания игровых релизов, в котором собрана информация о недавно вышедших и предстоящих играх, датах релиза и доступных платформах
